@@ -1,0 +1,134 @@
+{
+  "model_trained": true,
+  "algorithm": "RandomForestClassifier (200 trees, max_depth=12)",
+  "dataset_file": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+  "total_rows": 7043,
+  "train_size": 5634,
+  "test_size": 1409,
+  "accuracy": 0.7999,
+  "precision": 0.6554,
+  "recall": 0.5187,
+  "f1_score": 0.5791,
+  "confusion_matrix": [
+    [
+      933,
+      102
+    ],
+    [
+      180,
+      194
+    ]
+  ],
+  "classification_report": [
+    {
+      "label": "No Churn (0)",
+      "precision": 0.8383,
+      "recall": 0.9014,
+      "f1_score": 0.8687,
+      "support": 1035
+    },
+    {
+      "label": "Churn (1)",
+      "precision": 0.6554,
+      "recall": 0.5187,
+      "f1_score": 0.5791,
+      "support": 374
+    },
+    {
+      "label": "macro avg",
+      "precision": 0.7468,
+      "recall": 0.7101,
+      "f1_score": 0.7239,
+      "support": 1409
+    },
+    {
+      "label": "weighted avg",
+      "precision": 0.7897,
+      "recall": 0.7999,
+      "f1_score": 0.7918,
+      "support": 1409
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "tenure",
+      "importance": 0.14564
+    },
+    {
+      "feature": "TotalCharges",
+      "importance": 0.12828
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance": 0.09707
+    },
+    {
+      "feature": "Contract: Month-to-month",
+      "importance": 0.08323
+    },
+    {
+      "feature": "OnlineSecurity: No",
+      "importance": 0.05285
+    },
+    {
+      "feature": "TechSupport: No",
+      "importance": 0.04111
+    },
+    {
+      "feature": "InternetService: Fiber optic",
+      "importance": 0.04064
+    },
+    {
+      "feature": "PaymentMethod: Electronic check",
+      "importance": 0.03702
+    },
+    {
+      "feature": "Contract: Two year",
+      "importance": 0.02564
+    },
+    {
+      "feature": "OnlineBackup: No",
+      "importance": 0.01971
+    },
+    {
+      "feature": "InternetService: DSL",
+      "importance": 0.01934
+    },
+    {
+      "feature": "DeviceProtection: No",
+      "importance": 0.01571
+    },
+    {
+      "feature": "PaperlessBilling: No",
+      "importance": 0.01478
+    },
+    {
+      "feature": "PaperlessBilling: Yes",
+      "importance": 0.01398
+    },
+    {
+      "feature": "Contract: One year",
+      "importance": 0.0133
+    },
+    {
+      "feature": "TechSupport: Yes",
+      "importance": 0.01291
+    },
+    {
+      "feature": "gender: Male",
+      "importance": 0.01286
+    },
+    {
+      "feature": "OnlineSecurity: Yes",
+      "importance": 0.01272
+    },
+    {
+      "feature": "gender: Female",
+      "importance": 0.01229
+    },
+    {
+      "feature": "MultipleLines: Yes",
+      "importance": 0.01201
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build outputs
+frontend/dist/
+.vite/
+
+# Environment & OS files
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.log
+
+# Keep trained ML artifacts & dataset tracked in repo
+!backend/ml/artifacts/
+!backend/ml/artifacts/*.joblib
+!backend/ml/artifacts/*.json
+!dataset/*.csv

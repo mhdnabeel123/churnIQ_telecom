@@ -2,7 +2,11 @@ import json
 from typing import Optional, Dict, Any
 from threading import Lock
 
-from app.utils.paths import METRICS_PATH, MODEL_PATH, find_active_dataset
+from app.utils.paths import (
+    find_active_dataset,
+    get_active_metrics_path,
+    get_active_model_path,
+)
 from ml.train import train_and_save_model
 from ml.predict import load_trained_pipeline, predict_single_customer
 
@@ -22,7 +26,10 @@ def ensure_model_loaded(force_retrain: bool = False) -> bool:
             _cached_metrics = None
             return False
 
-        if force_retrain or not MODEL_PATH.exists() or not METRICS_PATH.exists():
+        active_model = get_active_model_path()
+        active_metrics = get_active_metrics_path()
+
+        if force_retrain or active_model is None or active_metrics is None:
             metrics = train_and_save_model(dataset_path)
             _cached_metrics = metrics
             _cached_pipeline = load_trained_pipeline()
@@ -37,8 +44,8 @@ def ensure_model_loaded(force_retrain: bool = False) -> bool:
                 _cached_metrics = metrics
                 _cached_pipeline = load_trained_pipeline()
 
-        if _cached_metrics is None and METRICS_PATH.exists():
-            with open(METRICS_PATH, "r", encoding="utf-8") as f:
+        if _cached_metrics is None and active_metrics is not None:
+            with open(active_metrics, "r", encoding="utf-8") as f:
                 _cached_metrics = json.load(f)
 
         return _cached_pipeline is not None

@@ -2,14 +2,15 @@ from typing import Dict, Any, List
 import joblib
 import pandas as pd
 
-from app.utils.paths import MODEL_PATH
+from app.utils.paths import get_active_model_path
 from ml.preprocessing import FEATURE_COLUMNS
 
 
 def load_trained_pipeline():
-    if not MODEL_PATH.exists():
+    model_path = get_active_model_path()
+    if model_path is None or not model_path.exists():
         return None
-    return joblib.load(MODEL_PATH)
+    return joblib.load(model_path)
 
 
 def _derive_key_factors(customer: Dict[str, Any]) -> List[str]:

@@ -16,7 +16,13 @@ from sklearn.metrics import (
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
-from app.utils.paths import ARTIFACTS_DIR, MODEL_PATH, METRICS_PATH, ensure_directories
+from app.utils.paths import (
+    ARTIFACTS_DIR,
+    IS_VERCEL,
+    MODEL_PATH,
+    METRICS_PATH,
+    ensure_directories,
+)
 from ml.preprocessing import (
     load_and_clean_dataframe,
     split_features_target,
@@ -62,7 +68,7 @@ def train_and_save_model(csv_path: Path) -> Dict[str, Any]:
         min_samples_split=5,
         min_samples_leaf=2,
         random_state=42,
-        n_jobs=-1,
+        n_jobs=(1 if IS_VERCEL else -1),
     )
 
     pipeline = Pipeline(
